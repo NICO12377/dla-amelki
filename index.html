@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Amelki ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('tlo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            border: 5px solid #ff69b4;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px #fff;
+        }
+
+        .buttons {
+            margin-top: 50px;
+            position: relative;
+            height: 100px;
+            width: 300px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+            position: absolute;
+            left: 10px;
+        }
+
+        #noBtn {
+            background-color: #555;
+            color: white;
+            position: absolute;
+            right: 10px;
+        }
+
+        /* Kotki w rogach */
+        .cat { width: 100px; position: absolute; bottom: 10px; }
+        .cat-left { left: 10px; }
+        .cat-right { right: 10px; transform: scaleX(-1); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Amelka, will you be my Valentine? 🐱💖</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveButton()">NO</button>
+        </div>
+    </div>
+
+    <img src="https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.png" class="cat cat-left">
+    <img src="https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.png" class="cat cat-right">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            // Efekt konfetti/fajerwerków
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            document.querySelector('h1').innerHTML = "I KNEW IT! LOVE YOU AMELKA! 😻❤️";
+            document.getElementById('noBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
