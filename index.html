@@ -3,123 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dla Amelki ❤️</title>
+    <title>Lucky Cat Sushi 🎰🍣</title>
     <style>
         body {
             margin: 0;
-            padding: 0;
             height: 100vh;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             background: url('tlo.jpg') no-repeat center center fixed;
             background-size: cover;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
             overflow: hidden;
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.8);
+        .slot-machine {
+            background: rgba(255, 182, 193, 0.95);
             padding: 30px;
-            border-radius: 20px;
+            border-radius: 40px;
+            border: 8px solid #ff69b4;
+            box-shadow: 0 0 40px rgba(0,0,0,0.4);
             text-align: center;
-            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
-            border: 5px solid #ff69b4;
-        }
-
-        h1 {
-            color: #d63384;
-            font-size: 2.5rem;
-            text-shadow: 2px 2px #fff;
-        }
-
-        .buttons {
-            margin-top: 50px;
+            width: 320px;
             position: relative;
-            height: 100px;
-            width: 300px;
+        }
+
+        h1 { color: #d63384; font-size: 1.6rem; margin-bottom: 20px; text-shadow: 1px 1px #fff; }
+
+        .slots {
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            padding: 20px 10px;
+            border-radius: 20px;
+            border: 4px solid #ffb6c1;
+            margin-bottom: 25px;
+        }
+
+        .slot {
+            font-size: 3rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdfdfd;
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
         }
 
         button {
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            border-radius: 10px;
+            background: #ff69b4;
+            color: white;
             border: none;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            border-radius: 50px;
             cursor: pointer;
-            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 6px #c14d87;
+            transition: 0.1s;
         }
 
-        #yesBtn {
-            background-color: #ff69b4;
+        button:hover { background: #ff85c2; }
+
+        button:active {
+            box-shadow: 0 2px #c14d87;
+            transform: translateY(4px);
+        }
+
+        button:disabled {
+            background: #ccc;
+            box-shadow: 0 4px #999;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d63384;
+            min-height: 24px;
+            font-size: 1.1rem;
+        }
+
+        /* Ekran wygranej */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
             color: white;
-            position: absolute;
-            left: 10px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+            backdrop-filter: blur(5px);
         }
 
-        #noBtn {
-            background-color: #555;
-            color: white;
-            position: absolute;
-            right: 10px;
+        .win-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            border: 5px solid #ff69b4;
+            color: #d63384;
         }
-
-        /* Kotki w rogach */
-        .cat { width: 100px; position: absolute; bottom: 10px; }
-        .cat-left { left: 10px; }
-        .cat-right { right: 10px; transform: scaleX(-1); }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Amelka, will you be my Valentine? 🐱💖</h1>
-        <div class="buttons">
-            <button id="yesBtn" onclick="celebrate()">YES!</button>
-            <button id="noBtn" onmouseover="moveButton()">NO</button>
+    <div class="slot-machine">
+        <h1>Amelkomat🐾🎰</h1>
+        <div class="slots">
+            <div id="slot1" class="slot">🐱</div>
+            <div id="slot2" class="slot">🐈</div>
+            <div id="slot3" class="slot">🐾</div>
+        </div>
+        <button id="spinBtn" onclick="spin()">GRAJ!</button>
+        <div id="message">Graj o wielką wygraną! ✨</div>
+    </div>
+
+    <div id="winOverlay" class="overlay">
+        <div class="win-content">
+            <h1 style="font-size: 2.5rem;">🎉 JACKPOT! 🎉</h1>
+            <p style="font-size: 1.2rem; color: #555;">Melcia, Twoje szczęście jest niesamowite! BO MASZ MNIE</p>
+            <h2 style="font-size: 3.5rem; margin: 20px 0;">🍣 SUSHI 🍣</h2>
+            <p style="font-size: 1.1rem; color: #555;">Gratulacje! Wygrywasz wspólną kolację z Futago!!!!</p>
+            <br>
+            <button onclick="document.getElementById('winOverlay').style.display='none'">ODBIERZ NAGRODĘ 😻</button>
         </div>
     </div>
 
-    <img src="https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.png" class="cat cat-left">
-    <img src="https://cdn.pixabay.com/photo/2017/02/20/18/03/cat-2083492_1280.png" class="cat cat-right">
-
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    
     <script>
-        function moveButton() {
-            const btn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        const symbols = ['🐱', '❤️', '🐾', '🌸', '🍭', '🐈', '✨', '💎'];
+        
+        function spin() {
+            const btn = document.getElementById('spinBtn');
+            const slots = [document.getElementById('slot1'), document.getElementById('slot2'), document.getElementById('slot3')];
+            const message = document.getElementById('message');
             
-            btn.style.position = 'fixed';
-            btn.style.left = x + 'px';
-            btn.style.top = y + 'px';
+            btn.disabled = true;
+            message.innerText = "Losowanie...";
+
+            let counter = 0;
+            const interval = setInterval(() => {
+                slots.forEach(s => {
+                    s.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                });
+                counter++;
+
+                if (counter > 25) { // Dłuższe losowanie dla emocji
+                    clearInterval(interval);
+                    btn.disabled = false;
+
+                    // Logika 20% szansy na wygraną (0.2)
+                    const winChance = Math.random(); 
+
+                    if (winChance <= 0.20) { 
+                        // WYGRANA
+                        slots.forEach(s => s.innerText = '🍣');
+                        setTimeout(showWin, 300);
+                        message.innerText = "MAMY TO! 🎉";
+                    } else {
+                        // PRZEGRANA (lub prawie wygrana)
+                        // Mały trik: czasem pokazujemy 2x sushi, żeby ją "podkręcić"
+                        if (Math.random() > 0.5) {
+                            slots[0].innerText = '🍣';
+                            slots[1].innerText = '🍣';
+                            slots[2].innerText = symbols[Math.floor(Math.random() * (symbols.length - 1))];
+                            message.innerText = "Było tak blisko! 😱 Kolejna odda serio";
+                        } else {
+                            message.innerText = "Spróbuj jeszcze raz! 🐾";
+                        }
+                    }
+                }
+            }, 60);
         }
 
-        function celebrate() {
-            // Efekt konfetti/fajerwerków
-            var duration = 15 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+        function showWin() {
+            document.getElementById('winOverlay').style.display = 'flex';
+            const duration = 7 * 1000;
+            const end = Date.now() + duration;
 
-            function randomInRange(min, max) {
-              return Math.random() * (max - min) + min;
-            }
+            (function frame() {
+                confetti({
+                    particleCount: 10,
+                    angle: 60,
+                    spread: 70,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#ff69b4', '#ffffff', '#ffb6c1']
+                });
+                confetti({
+                    particleCount: 10,
+                    angle: 120,
+                    spread: 70,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#ff69b4', '#ffffff', '#ffb6c1']
+                });
 
-            var interval = setInterval(function() {
-              var timeLeft = animationEnd - Date.now();
-
-              if (timeLeft <= 0) {
-                return clearInterval(interval);
-              }
-
-              var particleCount = 50 * (timeLeft / duration);
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-            }, 250);
-
-            document.querySelector('h1').innerHTML = "I KNEW IT! LOVE YOU AMELKA! 😻❤️";
-            document.getElementById('noBtn').style.display = 'none';
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
         }
     </script>
 </body>
